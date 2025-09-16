@@ -1,0 +1,1039 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Yunito - Aprende Matemáticas Divirtiéndote</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #FF6B6B;
+            --secondary: #4ECDC4;
+            --accent: #FFD166;
+            --light: #F7F7F7;
+            --dark: #2B2D42;
+            --success: #06D6A0;
+            --warning: #FFD166;
+            --danger: #EF476F;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Comic Sans MS', cursive, sans-serif;
+        }
+        
+        body {
+            background-color: var(--light);
+            color: var(--dark);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+        
+        .app-container {
+            max-width: 100%;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        /* Header y Navegación */
+        header {
+            background-color: white;
+            padding: 15px 20px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: relative;
+            z-index: 10;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .logo-img {
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: white;
+            font-size: 28px;
+        }
+        
+        .logo-text {
+            font-size: 28px;
+            font-weight: bold;
+            color: var(--primary);
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 20px;
+        }
+        
+        nav a {
+            text-decoration: none;
+            color: var(--dark);
+            font-weight: bold;
+            padding: 8px 12px;
+            border-radius: 20px;
+            transition: all 0.3s;
+        }
+        
+        nav a:hover, nav a.active {
+            background-color: var(--primary);
+            color: white;
+        }
+        
+        /* Pantallas de la aplicación */
+        .screen {
+            display: none;
+            flex: 1;
+            padding: 30px 20px;
+        }
+        
+        .screen.active {
+            display: block;
+            animation: fadeIn 0.5s;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        /* Pantalla de inicio */
+        .hero {
+            text-align: center;
+            padding: 40px 20px;
+            background: linear-gradient(135deg, #FF6B6B, #4ECDC4);
+            border-radius: 20px;
+            color: white;
+            margin-bottom: 40px;
+        }
+        
+        .hero h1 {
+            font-size: 42px;
+            margin-bottom: 20px;
+        }
+        
+        .hero p {
+            font-size: 20px;
+            margin-bottom: 30px;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        
+        .features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+            margin-bottom: 40px;
+        }
+        
+        .feature-card {
+            background-color: white;
+            border-radius: 20px;
+            padding: 25px;
+            text-align: center;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+        }
+        
+        .feature-card:hover {
+            transform: translateY(-10px);
+        }
+        
+        .feature-icon {
+            font-size: 50px;
+            margin-bottom: 20px;
+            color: var(--primary);
+        }
+        
+        .btn {
+            padding: 10px 20px;
+            border-radius: 30px;
+            border: none;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .btn-primary {
+            background-color: var(--primary);
+            color: white;
+        }
+        
+        .btn-primary:hover {
+            background-color: #e55c5c;
+            transform: translateY(-2px);
+        }
+        
+        .btn-secondary {
+            background-color: var(--secondary);
+            color: white;
+        }
+        
+        .btn-secondary:hover {
+            background-color: #3ebbb4;
+            transform: translateY(-2px);
+        }
+        
+        /* Pantalla de selección de nivel */
+        .levels {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 25px;
+            margin-top: 30px;
+        }
+        
+        .level-card {
+            background: white;
+            border-radius: 20px;
+            padding: 25px;
+            text-align: center;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .level-card:hover {
+            transform: scale(1.05);
+        }
+        
+        .level-card h3 {
+            color: var(--primary);
+            margin-bottom: 15px;
+        }
+        
+        .level-card p {
+            margin-bottom: 20px;
+            color: #666;
+        }
+        
+        /* Pantalla de ejercicios */
+        .exercise-container {
+            max-width: 600px;
+            margin: 0 auto;
+            background-color: white;
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+        
+        .progress-info {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 10px;
+        }
+        
+        .progress-bar {
+            height: 10px;
+            background-color: #eee;
+            border-radius: 5px;
+            margin-bottom: 30px;
+            overflow: hidden;
+        }
+        
+        .progress {
+            height: 100%;
+            background-color: var(--success);
+            width: 0%;
+            transition: width 0.5s;
+        }
+        
+        .question {
+            font-size: 24px;
+            text-align: center;
+            margin-bottom: 30px;
+            min-height: 80px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .options {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+        
+        .option {
+            padding: 20px;
+            background-color: #f8f9fa;
+            border: 2px solid #ddd;
+            border-radius: 15px;
+            text-align: center;
+            font-size: 20px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .option:hover {
+            background-color: #e9ecef;
+            transform: translateY(-3px);
+        }
+        
+        .option.correct {
+            background-color: var(--success);
+            color: white;
+            border-color: var(--success);
+        }
+        
+        .option.incorrect {
+            background-color: var(--danger);
+            color: white;
+            border-color: var(--danger);
+        }
+        
+        .explanation {
+            background-color: #f8f9fa;
+            padding: 20px;
+            border-radius: 15px;
+            margin-top: 20px;
+            display: none;
+        }
+        
+        .explanation.show {
+            display: block;
+            animation: fadeIn 0.5s;
+        }
+        
+        /* Pantalla de resultados */
+        .results-container {
+            max-width: 600px;
+            margin: 0 auto;
+            background-color: white;
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            text-align: center;
+        }
+        
+        .score {
+            font-size: 72px;
+            color: var(--primary);
+            margin: 20px 0;
+        }
+        
+        .badge {
+            font-size: 60px;
+            margin-bottom: 20px;
+            color: var(--accent);
+        }
+        
+        /* Loader */
+        .loader {
+            display: none;
+            text-align: center;
+            margin: 20px 0;
+        }
+        
+        .loader .spinner {
+            border: 4px solid rgba(0, 0, 0, 0.1);
+            border-left-color: var(--primary);
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            animation: spin 1s linear infinite;
+            margin: 0 auto;
+        }
+        
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .options {
+                grid-template-columns: 1fr;
+            }
+            
+            nav ul {
+                gap: 10px;
+            }
+            
+            nav a {
+                padding: 6px 10px;
+                font-size: 14px;
+            }
+            
+            .hero h1 {
+                font-size: 32px;
+            }
+            
+            .question {
+                font-size: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="app-container">
+        <header>
+            <div class="logo">
+                <div class="logo-img">Y</div>
+                <div class="logo-text">Yunito</div>
+            </div>
+            
+            <nav>
+                <ul>
+                    <li><a href="#" class="nav-link active" data-target="home">Inicio</a></li>
+                    <li><a href="#" class="nav-link" data-target="levels">Matemáticas</a></li>
+                </ul>
+            </nav>
+        </header>
+        
+        <!-- Pantalla de Inicio -->
+        <section id="home" class="screen active">
+            <div class="hero">
+                <h1>¡Aprende Matemáticas con Yunito!</h1>
+                <p>Divertidas lecciones y ejercicios de matemáticas para niños de primaria. Sumas, restas, multiplicaciones y mucho más.</p>
+                <button class="btn btn-secondary" id="start-learning">Comenzar a Aprender</button>
+            </div>
+            
+            <div class="features">
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-plus-circle"></i>
+                    </div>
+                    <h3>Sumas y Restas</h3>
+                    <p>Aprende a sumar y restar con divertidos ejercicios y explicaciones paso a paso.</p>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-times-circle"></i>
+                    </div>
+                    <h3>Multiplicación y División</h3>
+                    <p>Domina las tablas de multiplicar y aprende a dividir de manera sencilla.</p>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-puzzle-piece"></i>
+                    </div>
+                    <h3>Problemas de Lógica</h3>
+                    <p>Resuelve problemas divertidos que pondrán a prueba tu razonamiento matemático.</p>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Pantalla de Selección de Nivel -->
+        <section id="levels" class="screen">
+            <h2 style="text-align: center; margin-bottom: 20px; color: var(--primary);">Elige tu nivel</h2>
+            <p style="text-align: center; margin-bottom: 30px; font-size: 18px;">Selecciona el grado que estás cursando para obtener ejercicios adecuados para ti.</p>
+            
+            <div class="levels">
+                <div class="level-card" data-level="1">
+                    <h3>Primer Grado</h3>
+                    <p>Sumas y restas básicas hasta el 20</p>
+                    <button class="btn btn-primary select-level" data-level="1">Seleccionar</button>
+                </div>
+                
+                <div class="level-card" data-level="2">
+                    <h3>Segundo Grado</h3>
+                    <p>Sumas y restas hasta el 100, introducción a multiplicación</p>
+                    <button class="btn btn-primary select-level" data-level="2">Seleccionar</button>
+                </div>
+                
+                <div class="level-card" data-level="3">
+                    <h3>Tercer Grado</h3>
+                    <p>Multiplicación, división básica y problemas de lógica</p>
+                    <button class="btn btn-primary select-level" data-level="3">Seleccionar</button>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Pantalla de Ejercicios -->
+        <section id="exercise" class="screen">
+            <div class="exercise-container">
+                <div class="progress-info">
+                    <span id="current-question">Pregunta 1 de 10</span>
+                    <span id="score">Puntuación: 0</span>
+                </div>
+                <div class="progress-bar">
+                    <div class="progress" id="exercise-progress"></div>
+                </div>
+                
+                <div class="loader" id="question-loader">
+                    <div class="spinner"></div>
+                    <p>Cargando pregunta...</p>
+                </div>
+                
+                <div class="question" id="exercise-question">
+                    <!-- La pregunta se cargará aquí -->
+                </div>
+                
+                <div class="options" id="options-container">
+                    <!-- Las opciones se generarán dinámicamente -->
+                </div>
+                
+                <div class="explanation" id="exercise-explanation">
+                    <h3>¡Explicación!</h3>
+                    <p id="explanation-text"></p>
+                </div>
+                
+                <button class="btn btn-primary" id="next-question" style="width: 100%; display: none;">Siguiente Pregunta</button>
+            </div>
+        </section>
+        
+        <!-- Pantalla de Resultados -->
+        <section id="results" class="screen">
+            <div class="results-container">
+                <h2>¡Lección Completada!</h2>
+                <div class="score" id="final-score">0/10</div>
+                <div class="badge" id="result-badge">
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                </div>
+                <p>¡Buen trabajo! Has completado la lección.</p>
+                <p id="result-message"></p>
+                
+                <div style="margin-top: 30px;">
+                    <button class="btn btn-secondary" id="back-to-levels">Volver a Lecciones</button>
+                    <button class="btn btn-primary" id="back-to-home">Volver al Inicio</button>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Sonidos para respuestas -->
+    <audio id="correct-sound" src="https://assets.mixkit.co/sfx/preview/mixkit-correct-answer-tone-2870.mp3"></audio>
+    <audio id="incorrect-sound" src="https://assets.mixkit.co/sfx/preview/mixkit-wrong-answer-fail-notification-946.mp3"></audio>
+
+    <script>
+        // Base de datos de preguntas por nivel
+        const questionsDatabase = {
+            1: [
+                {
+                    question: "¿Cuánto es 5 + 7?",
+                    options: ["10", "11", "12", "13"],
+                    correct: 2,
+                    explanation: "Para resolver 5 + 7, podemos contar desde 5: 6, 7, 8, 9, 10, 11, 12. ¡La respuesta es 12! También podemos descomponer el 7 en 5 + 2, entonces 5 + 5 = 10, y 10 + 2 = 12."
+                },
+                {
+                    question: "¿Cuánto es 9 - 3?",
+                    options: ["5", "6", "7", "8"],
+                    correct: 1,
+                    explanation: "Si tienes 9 manzanas y regalas 3, te quedan 6 manzanas. Por lo tanto, 9 - 3 = 6."
+                },
+                {
+                    question: "¿Cuánto es 8 + 4?",
+                    options: ["10", "11", "12", "13"],
+                    correct: 2,
+                    explanation: "Podemos descomponer 8 + 4 como 8 + 2 + 2. Sabemos que 8 + 2 = 10, y luego 10 + 2 = 12. ¡La respuesta es 12!"
+                },
+                {
+                    question: "¿Cuánto es 15 - 6?",
+                    options: ["7", "8", "9", "10"],
+                    correct: 2,
+                    explanation: "Si tienes 15 caramelos y te comes 6, te quedan 9 caramelos. Por lo tanto, 15 - 6 = 9."
+                },
+                {
+                    question: "¿Cuánto es 7 + 9?",
+                    options: ["15", "16", "17", "18"],
+                    correct: 1,
+                    explanation: "Podemos pensar en 7 + 9 como 7 + 10 - 1 = 17 - 1 = 16. ¡La respuesta es 16!"
+                },
+                {
+                    question: "Si tienes 5 manzanas y te regalan 3 más, ¿cuántas manzanas tienes?",
+                    options: ["7", "8", "9", "10"],
+                    correct: 1,
+                    explanation: "Comenzaste con 5 manzanas y recibiste 3 más. 5 + 3 = 8. ¡Ahora tienes 8 manzanas!"
+                },
+                {
+                    question: "¿Cuánto es 10 - 4?",
+                    options: ["4", "5", "6", "7"],
+                    correct: 2,
+                    explanation: "Si tienes 10 lápices y pierdes 4, te quedan 6 lápices. Por lo tanto, 10 - 4 = 6."
+                },
+                {
+                    question: "¿Cuánto es 6 + 8?",
+                    options: ["12", "13", "14", "15"],
+                    correct: 2,
+                    explanation: "Podemos descomponer 6 + 8 como 6 + 4 + 4. Sabemos que 6 + 4 = 10, y luego 10 + 4 = 14. ¡La respuesta es 14!"
+                },
+                {
+                    question: "¿Cuánto es 11 - 5?",
+                    options: ["5", "6", "7", "8"],
+                    correct: 1,
+                    explanation: "Si tienes 11 juguetes y regalas 5, te quedan 6 juguetes. Por lo tanto, 11 - 5 = 6."
+                },
+                {
+                    question: "¿Cuánto es 9 + 7?",
+                    options: ["15", "16", "17", "18"],
+                    correct: 1,
+                    explanation: "Podemos pensar en 9 + 7 como 10 + 7 - 1 = 17 - 1 = 16. ¡La respuesta es 16!"
+                },
+                {
+                    question: "¿Cuánto es 14 - 8?",
+                    options: ["5", "6", "7", "8"],
+                    correct: 1,
+                    explanation: "Si tienes 14 cromos y pierdes 8, te quedan 6 cromos. Por lo tanto, 14 - 8 = 6."
+                },
+                {
+                    question: "¿Cuánto es 5 + 9?",
+                    options: ["13", "14", "15", "16"],
+                    correct: 1,
+                    explanation: "Podemos descomponer 5 + 9 como 5 + 5 + 4. Sabemos que 5 + 5 = 10, y luego 10 + 4 = 14. ¡La respuesta es 14!"
+                },
+                {
+                    question: "¿Cuánto es 12 - 7?",
+                    options: ["4", "5", "6", "7"],
+                    correct: 1,
+                    explanation: "Si tienes 12 galletas y te comes 7, te quedan 5 galletas. Por lo tanto, 12 - 7 = 5."
+                },
+                {
+                    question: "¿Cuánto es 8 + 7?",
+                    options: ["14", "15", "16", "17"],
+                    correct: 1,
+                    explanation: "Podemos pensar en 8 + 7 como 8 + 2 + 5 = 10 + 5 = 15. ¡La respuesta es 15!"
+                },
+                {
+                    question: "¿Cuánto es 13 - 6?",
+                    options: ["6", "7", "8", "9"],
+                    correct: 1,
+                    explanation: "Si tienes 13 canicas y pierdes 6, te quedan 7 canicas. Por lo tanto, 13 - 6 = 7."
+                }
+            ],
+            2: [
+                {
+                    question: "¿Cuánto es 25 + 17?",
+                    options: ["40", "41", "42", "43"],
+                    correct: 2,
+                    explanation: "25 + 17 = 25 + 10 + 7 = 35 + 7 = 42. ¡La respuesta es 42!"
+                },
+                {
+                    question: "¿Cuánto es 36 - 19?",
+                    options: ["15", "16", "17", "18"],
+                    correct: 2,
+                    explanation: "36 - 19 = 36 - 10 - 9 = 26 - 9 = 17. ¡La respuesta es 17!"
+                },
+                {
+                    question: "¿Cuánto es 7 × 4?",
+                    options: ["26", "28", "30", "32"],
+                    correct: 1,
+                    explanation: "7 × 4 significa 7 + 7 + 7 + 7 = 28. ¡La respuesta es 28!"
+                },
+                {
+                    question: "¿Cuánto es 45 + 28?",
+                    options: ["71", "72", "73", "74"],
+                    correct: 2,
+                    explanation: "45 + 28 = 45 + 20 + 8 = 65 + 8 = 73. ¡La respuesta es 73!"
+                },
+                {
+                    question: "¿Cuánto es 52 - 27?",
+                    options: ["23", "24", "25", "26"],
+                    correct: 2,
+                    explanation: "52 - 27 = 52 - 20 - 7 = 32 - 7 = 25. ¡La respuesta es 25!"
+                },
+                {
+                    question: "¿Cuánto es 6 × 5?",
+                    options: ["28", "30", "32", "34"],
+                    correct: 1,
+                    explanation: "6 × 5 significa 6 + 6 + 6 + 6 + 6 = 30. ¡La respuesta es 30!"
+                },
+                {
+                    question: "¿Cuánto es 63 + 29?",
+                    options: ["90", "91", "92", "93"],
+                    correct: 2,
+                    explanation: "63 + 29 = 63 + 30 - 1 = 93 - 1 = 92. ¡La respuesta es 92!"
+                },
+                {
+                    question: "¿Cuánto es 47 - 18?",
+                    options: ["27", "28", "29", "30"],
+                    correct: 2,
+                    explanation: "47 - 18 = 47 - 10 - 8 = 37 - 8 = 29. ¡La respuesta es 29!"
+                },
+                {
+                    question: "¿Cuánto es 8 × 3?",
+                    options: ["22", "24", "26", "28"],
+                    correct: 1,
+                    explanation: "8 × 3 significa 8 + 8 + 8 = 24. ¡La respuesta es 24!"
+                },
+                {
+                    question: "¿Cuánto es 56 + 37?",
+                    options: ["91", "92", "93", "94"],
+                    correct: 2,
+                    explanation: "56 + 37 = 56 + 30 + 7 = 86 + 7 = 93. ¡La respuesta es 93!"
+                }
+            ],
+            3: [
+                {
+                    question: "¿Cuánto es 7 × 8?",
+                    options: ["54", "56", "58", "60"],
+                    correct: 1,
+                    explanation: "7 × 8 = 56. ¡Es una de las tablas de multiplicar que debes memorizar!"
+                },
+                {
+                    question: "¿Cuánto es 84 ÷ 7?",
+                    options: ["10", "11", "12", "13"],
+                    correct: 2,
+                    explanation: "7 × 12 = 84, por lo tanto 84 ÷ 7 = 12. ¡La respuesta es 12!"
+                },
+                {
+                    question: "¿Cuánto es 135 - 68?",
+                    options: ["65", "66", "67", "68"],
+                    correct: 2,
+                    explanation: "135 - 68 = 135 - 60 - 8 = 75 - 8 = 67. ¡La respuesta es 67!"
+                },
+                {
+                    question: "¿Cuánto es 9 × 7?",
+                    options: ["61", "63", "65", "67"],
+                    correct: 1,
+                    explanation: "9 × 7 = 63. ¡Es una of the multiplication tables you should memorize!"
+                },
+                {
+                    question: "¿Cuánto es 96 ÷ 8?",
+                    options: ["11", "12", "13", "14"],
+                    correct: 1,
+                    explanation: "8 × 12 = 96, por lo tanto 96 ÷ 8 = 12. ¡La respuesta es 12!"
+                },
+                {
+                    question: "Si un libro tiene 148 páginas y ya has leído 79, ¿cuántas páginas te faltan por leer?",
+                    options: ["67", "68", "69", "70"],
+                    correct: 2,
+                    explanation: "148 - 79 = 69. Te faltan 69 páginas por leer. ¡La respuesta es 69!"
+                },
+                {
+                    question: "¿Cuánto es 6 × 9?",
+                    options: ["52", "54", "56", "58"],
+                    correct: 1,
+                    explanation: "6 × 9 = 54. ¡Es una de las tablas de multiplicar que debes memorizar!"
+                },
+                {
+                    question: "¿Cuánto es 112 ÷ 8?",
+                    options: ["13", "14", "15", "16"],
+                    correct: 1,
+                    explanation: "8 × 14 = 112, por lo tanto 112 ÷ 8 = 14. ¡La respuesta es 14!"
+                },
+                {
+                    question: "¿Cuánto es 156 - 89?",
+                    options: ["65", "66", "67", "68"],
+                    correct: 2,
+                    explanation: "156 - 89 = 156 - 90 + 1 = 66 + 1 = 67. ¡La respuesta es 67!"
+                },
+                {
+                    question: "¿Cuánto es 8 × 6?",
+                    options: ["46", "48", "50", "52"],
+                    correct: 1,
+                    explanation: "8 × 6 = 48. ¡Es una de las tablas de multiplicar que debes memorizar!"
+                }
+            ]
+        };
+
+        // Variables globales
+        let currentLevel = 1;
+        let currentQuestions = [];
+        let usedQuestionIndices = [];
+        let currentQuestionIndex = 0;
+        let score = 0;
+        let totalQuestions = 10;
+        let errors = [];
+        let isTransitioning = false; // Bandera para controlar transiciones
+
+        // Elementos de audio
+        const correctSound = document.getElementById('correct-sound');
+        const incorrectSound = document.getElementById('incorrect-sound');
+
+        // Navegación entre pantallas
+        document.querySelectorAll('.nav-link').forEach(link => {
+            link.addEventListener('click', function(e) {
+                e.preventDefault();
+                const target = this.getAttribute('data-target');
+                
+                // Ocultar todas las pantallas
+                document.querySelectorAll('.screen').forEach(screen => {
+                    screen.classList.remove('active');
+                });
+                
+                // Mostrar la pantalla objetivo
+                document.getElementById(target).classList.add('active');
+                
+                // Actualizar enlace activo
+                document.querySelectorAll('.nav-link').forEach(link => {
+                    link.classList.remove('active');
+                });
+                this.classList.add('active');
+            });
+        });
+        
+        // Comenzar a aprender
+        document.getElementById('start-learning').addEventListener('click', function() {
+            document.querySelectorAll('.screen').forEach(screen => {
+                screen.classList.remove('active');
+            });
+            document.getElementById('levels').classList.add('active');
+            
+            // Actualizar enlace activo
+            document.querySelectorAll('.nav-link').forEach(link => {
+                link.classList.remove('active');
+            });
+            document.querySelector('[data-target="levels"]').classList.add('active');
+        });
+        
+        // Selección de nivel
+        document.querySelectorAll('.select-level').forEach(button => {
+            button.addEventListener('click', function() {
+                if (isTransitioning) return; // Prevenir múltiples clics
+                isTransitioning = true;
+                
+                currentLevel = parseInt(this.getAttribute('data-level'));
+                startNewSession();
+                
+                // Restablecer bandera después de un breve retraso
+                setTimeout(() => {
+                    isTransitioning = false;
+                }, 1000);
+            });
+        });
+        
+        // Siguiente pregunta
+        document.getElementById('next-question').addEventListener('click', function() {
+            if (isTransitioning) return; // Prevenir múltiples clics
+            isTransitioning = true;
+            
+            nextQuestion();
+            
+            // Restablecer bandera después de un breve retraso
+            setTimeout(() => {
+                isTransitioning = false;
+            }, 500);
+        });
+        
+        // Volver a lecciones desde resultados
+        document.getElementById('back-to-levels').addEventListener('click', function() {
+            document.querySelectorAll('.screen').forEach(screen => {
+                screen.classList.remove('active');
+            });
+            document.getElementById('levels').classList.add('active');
+            
+            // Actualizar enlace activo
+            document.querySelectorAll('.nav-link').forEach(link => {
+                link.classList.remove('active');
+            });
+            document.querySelector('[data-target="levels"]').classList.add('active');
+        });
+        
+        // Volver al inicio desde resultados
+        document.getElementById('back-to-home').addEventListener('click', function() {
+            document.querySelectorAll('.screen').forEach(screen => {
+                screen.classList.remove('active');
+            });
+            document.getElementById('home').classList.add('active');
+            
+            // Actualizar enlace activo
+            document.querySelectorAll('.nav-link').forEach(link => {
+                link.classList.remove('active');
+            });
+            document.querySelector('[data-target="home"]').classList.add('active');
+        });
+        
+        // Función para mezclar array (algoritmo Fisher-Yates)
+        function shuffleArray(array) {
+            const newArray = [...array];
+            for (let i = newArray.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [newArray[i], newArray[j]] = [newArray[j], newArray[i]];
+            }
+            return newArray;
+        }
+        
+        // Función para iniciar una nueva sesión de preguntas
+        function startNewSession() {
+            // Reiniciar variables
+            currentQuestions = [];
+            usedQuestionIndices = [];
+            currentQuestionIndex = 0;
+            score = 0;
+            errors = [];
+            
+            // Obtener preguntas para el nivel seleccionado
+            const allQuestions = questionsDatabase[currentLevel];
+            
+            // Seleccionar 10 preguntas aleatorias sin repetir
+            while (currentQuestions.length < totalQuestions && currentQuestions.length < allQuestions.length) {
+                const randomIndex = Math.floor(Math.random() * allQuestions.length);
+                if (!usedQuestionIndices.includes(randomIndex)) {
+                    usedQuestionIndices.push(randomIndex);
+                    currentQuestions.push(allQuestions[randomIndex]);
+                }
+            }
+            
+            // Mostrar pantalla de ejercicio
+            document.querySelectorAll('.screen').forEach(screen => {
+                screen.classList.remove('active');
+            });
+            document.getElementById('exercise').classList.add('active');
+            
+            // Mostrar primera pregunta
+            showQuestion();
+        }
+        
+        // Función para mostrar la pregunta actual
+        function showQuestion() {
+            const questionData = currentQuestions[currentQuestionIndex];
+            const optionsContainer = document.getElementById('options-container');
+            
+            // Mostrar loader
+            document.getElementById('question-loader').style.display = 'block';
+            document.getElementById('exercise-question').style.display = 'none';
+            optionsContainer.style.display = 'none';
+            document.getElementById('next-question').style.display = 'none';
+            document.getElementById('exercise-explanation').classList.remove('show');
+            
+            // Actualizar información de progreso
+            document.getElementById('current-question').textContent = `Pregunta ${currentQuestionIndex + 1} de ${totalQuestions}`;
+            document.getElementById('score').textContent = `Puntuación: ${score}`;
+            document.getElementById('exercise-progress').style.width = `${((currentQuestionIndex) / totalQuestions) * 100}%`;
+            
+            // Usar setTimeout para permitir que la interfaz se actualice
+            setTimeout(() => {
+                // Ocultar loader y mostrar contenido
+                document.getElementById('question-loader').style.display = 'none';
+                document.getElementById('exercise-question').style.display = 'flex';
+                optionsContainer.style.display = 'grid';
+                
+                // Mostrar pregunta
+                document.getElementById('exercise-question').textContent = questionData.question;
+                
+                // Mezclar opciones para que aparezcan en orden aleatorio
+                const shuffledOptions = shuffleArray([...questionData.options]);
+                const correctAnswer = questionData.options[questionData.correct];
+                const correctIndex = shuffledOptions.indexOf(correctAnswer);
+                
+                // Generar opciones
+                optionsContainer.innerHTML = '';
+                shuffledOptions.forEach((option, index) => {
+                    const optionElement = document.createElement('div');
+                    optionElement.className = 'option';
+                    optionElement.textContent = option;
+                    optionElement.addEventListener('click', () => {
+                        if (isTransitioning) return; // Prevenir múltiples clics
+                        checkAnswer(index, correctIndex);
+                    });
+                    optionsContainer.appendChild(optionElement);
+                });
+            }, 500); // Pequeña pausa para que se vea el loader
+        }
+        
+        // Función para verificar la respuesta
+        function checkAnswer(selectedIndex, correctIndex) {
+            isTransitioning = true; // Prevenir más interacciones
+            
+            const options = document.querySelectorAll('.option');
+            const explanationText = document.getElementById('explanation-text');
+            const questionData = currentQuestions[currentQuestionIndex];
+            
+            // Deshabilitar opciones
+            options.forEach(option => {
+                option.style.pointerEvents = 'none';
+            });
+            
+            // Verificar si la respuesta es correcta
+            if (selectedIndex === correctIndex) {
+                // Respuesta correcta
+                options[selectedIndex].classList.add('correct');
+                score++;
+                document.getElementById('score').textContent = `Puntuación: ${score}`;
+                
+                // Reproducir sonido de acierto
+                correctSound.currentTime = 0;
+                correctSound.play().catch(e => console.log("Error reproduciendo sonido: ", e));
+            } else {
+                // Respuesta incorrecta
+                options[selectedIndex].classList.add('incorrect');
+                options[correctIndex].classList.add('correct');
+                
+                // Guardar error para revisión
+                errors.push({
+                    question: questionData.question,
+                    selected: options[selectedIndex].textContent,
+                    correct: options[correctIndex].textContent,
+                    explanation: questionData.explanation
+                });
+                
+                // Reproducir sonido de error
+                incorrectSound.currentTime = 0;
+                incorrectSound.play().catch(e => console.log("Error reproduciendo sonido: ", e));
+                
+                // Mostrar explicación
+                explanationText.textContent = questionData.explanation;
+                document.getElementById('exercise-explanation').classList.add('show');
+            }
+            
+            // Mostrar botón de siguiente pregunta después de un breve retraso
+            setTimeout(() => {
+                document.getElementById('next-question').style.display = 'block';
+                isTransitioning = false; // Permitir continuar
+            }, 1000);
+        }
+        
+        // Función para pasar a la siguiente pregunta
+        function nextQuestion() {
+            currentQuestionIndex++;
+            
+            if (currentQuestionIndex < totalQuestions) {
+                showQuestion();
+            } else {
+                showResults();
+            }
+        }
+        
+        // Función para mostrar los resultados
+        function showResults() {
+            document.querySelectorAll('.screen').forEach(screen => {
+                screen.classList.remove('active');
+            });
+            document.getElementById('results').classList.add('active');
+            
+            // Mostrar puntuación final
+            document.getElementById('final-score').textContent = `${score}/${totalQuestions}`;
+            
+            // Mostrar mensaje según el resultado
+            const resultMessage = document.getElementById('result-message');
+            const percentage = (score / totalQuestions) * 100;
+            
+            // Actualizar estrellas según el resultado
+            const stars = document.querySelectorAll('#result-badge i');
+            stars.forEach((star, index) => {
+                if (percentage >= (index + 1) * 20) {
+                    star.className = 'fas fa-star';
+                } else if (percentage >= (index * 20) + 10) {
+                    star.className = 'fas fa-star-half-alt';
+                } else {
+                    star.className = 'far fa-star';
+                }
+            });
+            
+            if (percentage >= 90) {
+                resultMessage.textContent = "¡Excelente! Eres un genio de las matemáticas.";
+            } else if (percentage >= 70) {
+                resultMessage.textContent = "¡Muy bien! Sigue practicando para mejorar aún más.";
+            } else if (percentage >= 50) {
+                resultMessage.textContent = "¡Buen trabajo! Con un poco más de práctica lo harás mejor.";
+            } else {
+                resultMessage.textContent = "Sigue practicando. ¡Seguro que la próxima vez lo harás mejor!";
+            }
+        }
+    </script>
+</body>
+</html>
